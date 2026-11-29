@@ -9,6 +9,21 @@ test.describe('Hero (RF-02)', () => {
     ).toBeInViewport();
   });
 
+  test('la nota del precio se ve bajo el CTA de WhatsApp sin scroll (T3.31)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const hero = page.locator('section[aria-labelledby="hero-title"]');
+    const note = hero.locator('.chalk-note').filter({ visible: true });
+    await expect(note).toHaveCount(1);
+    await expect(note).toContainText('precio');
+    const cta = hero.locator('a[data-source="hero"]');
+    const noteBox = (await note.boundingBox())!;
+    const ctaBox = (await cta.boundingBox())!;
+    expect(noteBox.y).toBeGreaterThan(ctaBox.y);
+    if (page.viewportSize()!.width < 640) await expect(note).toBeInViewport();
+  });
+
   test('el nombre de la marca se lee una sola vez arriba', async ({ page }) => {
     await page.goto('/');
     const inHero = page

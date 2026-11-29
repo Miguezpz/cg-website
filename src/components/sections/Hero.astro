@@ -109,6 +109,14 @@ const titleParts =
           <Button icon="whatsapp" {...waAttrs({ source: 'hero' })}>
             {primaryCta}
           </Button>
+          {/* Móvil (T3.31): la nota del precio va justo bajo el CTA de
+              WhatsApp, antes del secundario, para resolver la duda del precio
+              en el primer pantallazo. */}
+          <ChalkNote
+            text={note}
+            arrow="up"
+            class="-mt-2 mb-1 ml-10 [--chalk-delay:900ms] sm:hidden"
+          />
           <Button variant="secondary" href={secondaryCta.href}>
             {secondaryCta.label}
           </Button>
@@ -116,7 +124,7 @@ const titleParts =
         <ChalkNote
           text={note}
           arrow="up"
-          class="mt-1 ml-10 hidden [--chalk-delay:900ms] lg:flex"
+          class="mt-1 ml-10 hidden [--chalk-delay:900ms] sm:flex"
         />
       </div>
 
