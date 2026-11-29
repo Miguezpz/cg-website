@@ -8,7 +8,7 @@
 | Coach | **César Augusto** (en redes: "Chesare Mozart") |
 | Modalidad | **Solo online** (desde 2026-10-26). Lo presencial existe solo a petición y **no se publica** (§17.1.2) |
 | Branch | ramas que salen de `main` (`main` = producción) |
-| Versión | v0.20 (borrador) |
+| Versión | v0.21 (borrador) |
 | Punto de partida | Proyecto desde cero. No se reutiliza código, estilos ni estructura del branch `main` |
 | Idioma del sitio | Español (`es-MX`) |
 | Hosting | **Vercel, plan Hobby (gratuito)**, en un subdominio `*.vercel.app` (sin dominio propio). Reemplaza al sitio actual en `*.netlify.app` (ver §11.1) |
@@ -412,7 +412,14 @@ Cada tarea se cierra con el ciclo de §13 y su prueba e2e.
 - **T4.1 · ✅ Completar la suite e2e** (sin JS, reduced motion, axe, WebKit) — RNF-06–08, RNF-11.
 - **T4.2 · ✅ Lighthouse CI con aserciones ≥ 95** — RNF-01, RNF-02. *(Bloqueante en CI: 4 categorías ≥ 95, LCP < 2.5 s, CLS < 0.1, TBT < 200 ms en `/` y `/privacidad`. Local: 100/100/100/100, LCP 1.7 s, CLS 0. JS propio ≈ 2.3 KB gzip, RNF-03.)*
 - **T4.3 · ✅ Auditoría final con `web-design-guidelines`** y corrección de hallazgos. *(2026-10-19: sin hallazgos que corregir; se aceptan como decisiones conscientes el `outline-none` del `<main>` (solo recibe foco programático del skip link), la voz en primera persona del coach y los precios como texto en `src/data/services.ts` en lugar de `Intl.NumberFormat`.)*
-- **T4.4 · Pruebas en dispositivos reales** (iPhone con Safari y Android con Chrome): formulario, WhatsApp y slider.
+- **T4.4 · Pruebas en dispositivos reales** (iPhone con Safari y Android con Chrome): formulario, WhatsApp y slider. Lista ampliada por la auditoría (2026-11-29, fase 3), en un iPhone y en un Android de gama media, abriendo la URL **desde la bio de Instagram y de TikTok** (su navegador interno) y en el navegador normal:
+  1. **Primer pantallazo:** se ven el título, «Escríbeme por WhatsApp» y la nota del precio sin hacer scroll; la foto del Hero carga nítida.
+  2. **WhatsApp:** cada CTA abre la app (no una página en blanco) con el mensaje prellenado; al volver, la landing sigue donde estaba.
+  3. **Barra flotante:** no tapa contenido ni titila al aparecer y desaparecer la barra del navegador; respeta el área segura del iPhone.
+  4. **Fluidez:** al hacer scroll por «¿Para quién es?», Testimonios y la FAQ (atletas de gis) y con la ruta de Skills a la vista, no hay saltos. En Android: *Opciones de desarrollador › Perfil de renderizado HWUI* (barras bajo la línea verde). Si hay saltos, se anota en qué sección.
+  5. **Gestos:** la franja de fotos de Sobre mí y el carrusel de Testimonios se deslizan sin mover la página; el comparador solo se arrastra desde el centro.
+  6. **Formulario** (cuando exista la clave): teclado numérico en el teléfono, errores legibles y envío con confirmación.
+  7. **Movimiento reducido:** con «Reducir movimiento» activado, nada se anima.
 - **T4.5 · Cargar contenido y fotos reales** — §17.
 - **T4.6 · `check:content` en verde** (sin `[[PENDIENTE]]`).
 - **T4.7 · Producción en Vercel:** ~~desactivar los builds de Netlify (§11.1 paso 1)~~ (hecho), pasar `nuevo-sitio` → `main` según D-05, `PUBLIC_SITE_URL=https://controlgravedad.vercel.app` y GA4 verificado en producción. *(Publicación anticipada el 2026-10-19 a petición del usuario, con contenido provisional visible. Pendiente para cerrarla: T4.6, `PUBLIC_GA_ID` y la key de Web3Forms.)*
@@ -438,6 +445,7 @@ Cada tarea se cierra con el ciclo de §13 y su prueba e2e.
 - **T3.35 · ✅ Sobre mí compacto en móvil** (2026-11-29, branch `fase-2-jerarquia`) — RF-03: a 375×667 la sección ocupaba 4 pantallas y la oferta empezaba en la 11.4. En móvil, la foto del coach va junto al nombre como una ficha (8.5 rem; 6.5 rem bajo 360 px, para que «AUGUSTO» quepa a 320 px), la historia y las credenciales debajo a todo el ancho, y las 3 fotos de clase en una franja que se desliza a una sola altura (antes, apiladas). Sin cambiar el orden ni el texto. Ahora: 2.97 pantallas y `#servicios` en la 10.4. En escritorio no cambia.
 - **T3.36 · ✅ Revelado de la foto sin hueco** (2026-11-29) — `DESIGN.md`: la foto del coach terminaba de descubrirse en `cover 40%` y dejaba media pantalla de concreto vacío; ahora termina en `entry 60%`.
 - **T3.37 · ✅ Sin desbordes a 320 px** (2026-11-29) — RNF-06: «Escríbeme por WhatsApp» se partía en dos líneas (el botón lleva `px-4` bajo 640 px) y el atleta de la FAQ empujaba la página 4 px (`h-32` bajo 360 px).
+- **T3.38 · ✅ Skills sin bucle infinito** (2026-11-29, branch `fase-3-gpu`) — RNF-01, RNF-07, `DESIGN.md`: medido con un trace de Chromium a 375 px y 3×, el filtro de gis (`feTurbulence` + `feDisplacementMap`) es ~80 % del pintado de la figura de Skills (310 ms de raster en 3 s; 57 ms sin filtro; `numOctaves="2"` casi no ayuda). Como el bucle nunca paraba mientras la figura se veía, a pedido del usuario los skills de repeticiones hacen 3 y los de posición sostienen 6 s; después quedan en su pose fija hasta que se vuelve a elegir su pestaña. Con el muscle-up a la vista, el pintado baja a cero a los ~16 s (antes seguía en ~480 ms cada 5 s). Los atletas de scroll solo se mueven con el scroll, así que no cambian. Reemplaza el «en bucle» de T3.18 y el sostén continuo de T3.24. B3 y B6 de la auditoría (indicadores del Hero antes de la foto y destino del CTA del header) quedan en espera de datos de GA4.
 - **T4.9 · ✅ Solo online y sin precios** (2026-10-26, branch `solo-online`) — RF-02, RF-04, RF-07–RF-09, RF-11, §9.4: notas del coach (§17.1.2). Fuera clases presenciales, Talleres, la oferta de clase muestra gratis, los precios (también del JSON-LD) y toda mención de Morelia en la landing y el SEO; un solo servicio (Rutina personalizada) con el precio por WhatsApp; bloque "¿Necesitas algo más personalizado?" (`#a-medida`) enlazado desde el Hero y la FAQ; pasos de "Cómo funciona" reescritos; `og-image.jpg` regenerada. e2e: la home no muestra precios, "presencial", "Morelia" ni "clase muestra".
 
 ## 16. Definición de "terminado"
@@ -661,3 +669,4 @@ Leyenda: 🔴 bloquea el inicio · 🟠 bloquea el diseño (T1.2) · 🟢 bloque
 | v0.18.1 | 2026-11-28 | T3.30: notas «Demo» plegables, FAQ sin la respuesta de equipo presencial (7 preguntas), logro antes del comparador en Resultados y frase clave resaltada en las reseñas (RF-05, RF-06, RF-09) |
 | v0.19 | 2026-11-29 | Fase 1 de la auditoría: T3.31 (nota del precio en móvil, RF-02), T3.32 (orígenes `form-fallback` y `thanks`, §9.1), T3.33 (botón flotante con canto en vez de sombra y visible sin JS, RF-12) y T3.34 (teléfono con 10 dígitos, RF-10) |
 | v0.20 | 2026-11-29 | Fase 2 de la auditoría: T3.35 (Sobre mí compacto en móvil: ficha con foto y franja de fotos; `#servicios` pasa de la pantalla 11.4 a la 10.4 a 375×667, RF-03), T3.36 (revelado de la foto sin hueco) y T3.37 (sin desbordes a 320 px) |
+| v0.21 | 2026-11-29 | Fase 3 de la auditoría: T3.38 (los skills hacen 3 repeticiones o 6 s de sostén y se quedan quietos, porque el filtro de gis es ~80 % del pintado; RNF-01, RNF-07) y lista ampliada de pruebas en teléfonos reales (T4.4) |
