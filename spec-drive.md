@@ -8,7 +8,7 @@
 | Coach | **César Augusto** (en redes: "Chesare Mozart") |
 | Modalidad | **Solo online** (desde 2026-10-26). Lo presencial existe solo a petición y **no se publica** (§17.1.2) |
 | Branch | ramas que salen de `main` (`main` = producción) |
-| Versión | v0.19 (borrador) |
+| Versión | v0.20 (borrador) |
 | Punto de partida | Proyecto desde cero. No se reutiliza código, estilos ni estructura del branch `main` |
 | Idioma del sitio | Español (`es-MX`) |
 | Hosting | **Vercel, plan Hobby (gratuito)**, en un subdominio `*.vercel.app` (sin dominio propio). Reemplaza al sitio actual en `*.netlify.app` (ver §11.1) |
@@ -435,6 +435,9 @@ Cada tarea se cierra con el ciclo de §13 y su prueba e2e.
 - **T3.32 · ✅ Orígenes de WhatsApp medibles** (2026-11-29) — §9.1, §9.3: tres enlaces compartían `data-source="contact"`. Ahora el respaldo del formulario fallido es `form-fallback` y el botón de `/gracias` es `thanks`, para medir cada uno en GA4.
 - **T3.33 · ✅ Botón flotante sin sombras y visible sin JS** (2026-11-29) — RF-12, RNF-06, `DESIGN.md`: las sombras sueltas (`shadow-[…]`) se cambian por un canto `steel-950` de 2 px (arriba en la barra de móvil; alrededor del círculo de escritorio), que además separa el verde del concreto. Sin JS, un `<noscript>` lo deja siempre visible (antes nunca aparecía).
 - **T3.34 · ✅ Teléfono con 10 dígitos reales** (2026-11-29) — RF-10: el `pattern` contaba caracteres («+52 (44) 3» pasaba con 5 dígitos). Ahora exige al menos 10 dígitos, con espacios, +, paréntesis o guiones entre ellos.
+- **T3.35 · ✅ Sobre mí compacto en móvil** (2026-11-29, branch `fase-2-jerarquia`) — RF-03: a 375×667 la sección ocupaba 4 pantallas y la oferta empezaba en la 11.4. En móvil, la foto del coach va junto al nombre como una ficha (8.5 rem; 6.5 rem bajo 360 px, para que «AUGUSTO» quepa a 320 px), la historia y las credenciales debajo a todo el ancho, y las 3 fotos de clase en una franja que se desliza a una sola altura (antes, apiladas). Sin cambiar el orden ni el texto. Ahora: 2.97 pantallas y `#servicios` en la 10.4. En escritorio no cambia.
+- **T3.36 · ✅ Revelado de la foto sin hueco** (2026-11-29) — `DESIGN.md`: la foto del coach terminaba de descubrirse en `cover 40%` y dejaba media pantalla de concreto vacío; ahora termina en `entry 60%`.
+- **T3.37 · ✅ Sin desbordes a 320 px** (2026-11-29) — RNF-06: «Escríbeme por WhatsApp» se partía en dos líneas (el botón lleva `px-4` bajo 640 px) y el atleta de la FAQ empujaba la página 4 px (`h-32` bajo 360 px).
 - **T4.9 · ✅ Solo online y sin precios** (2026-10-26, branch `solo-online`) — RF-02, RF-04, RF-07–RF-09, RF-11, §9.4: notas del coach (§17.1.2). Fuera clases presenciales, Talleres, la oferta de clase muestra gratis, los precios (también del JSON-LD) y toda mención de Morelia en la landing y el SEO; un solo servicio (Rutina personalizada) con el precio por WhatsApp; bloque "¿Necesitas algo más personalizado?" (`#a-medida`) enlazado desde el Hero y la FAQ; pasos de "Cómo funciona" reescritos; `og-image.jpg` regenerada. e2e: la home no muestra precios, "presencial", "Morelia" ni "clase muestra".
 
 ## 16. Definición de "terminado"
@@ -657,3 +660,4 @@ Leyenda: 🔴 bloquea el inicio · 🟠 bloquea el diseño (T1.2) · 🟢 bloque
 | v0.18 | 2026-11-28 | Auditoría de conversión y rendimiento móvil; fase 0: T3.28 (el formulario solo se publica con clave de Web3Forms, RF-10), T3.29 (Hero ligero, LCP < 2.5 s, RNF-01/02) y T3.30 (el contenido demo sigue visible por decisión del usuario; mejoras por definir) |
 | v0.18.1 | 2026-11-28 | T3.30: notas «Demo» plegables, FAQ sin la respuesta de equipo presencial (7 preguntas), logro antes del comparador en Resultados y frase clave resaltada en las reseñas (RF-05, RF-06, RF-09) |
 | v0.19 | 2026-11-29 | Fase 1 de la auditoría: T3.31 (nota del precio en móvil, RF-02), T3.32 (orígenes `form-fallback` y `thanks`, §9.1), T3.33 (botón flotante con canto en vez de sombra y visible sin JS, RF-12) y T3.34 (teléfono con 10 dígitos, RF-10) |
+| v0.20 | 2026-11-29 | Fase 2 de la auditoría: T3.35 (Sobre mí compacto en móvil: ficha con foto y franja de fotos; `#servicios` pasa de la pantalla 11.4 a la 10.4 a 375×667, RF-03), T3.36 (revelado de la foto sin hueco) y T3.37 (sin desbordes a 320 px) |
