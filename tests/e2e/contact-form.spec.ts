@@ -79,4 +79,25 @@ test.describe('Formulario de contacto con JS (RF-10)', () => {
       /^https:\/\/wa\.me\/524433019533/,
     );
   });
+
+  test('el teléfono pide 10 dígitos reales, no 10 caracteres (T3.34)', async ({
+    page,
+  }) => {
+    await openForm(page);
+    const phone = page
+      .locator('form[data-contact-form]')
+      .getByLabel('WhatsApp o teléfono');
+    for (const [value, valid] of [
+      ['+52 (44) 3', false],
+      ['443-123-456', false],
+      ['(443) 123-4567', true],
+      ['+52 443 301 9533', true],
+    ] as const) {
+      await phone.fill(value);
+      expect(
+        await phone.evaluate((el: HTMLInputElement) => el.checkValidity()),
+        value,
+      ).toBe(valid);
+    }
+  });
 });

@@ -61,6 +61,10 @@ const {
 const field =
   'block min-h-12 w-full rounded-input border border-steel-700 bg-steel-950 px-4 py-3 text-chalk placeholder:text-concrete-400 transition-colors duration-fast hover:border-concrete-400 user-invalid:border-error-on-dark';
 const label = 'mb-2 block text-label font-semibold uppercase';
+// Al menos 10 dígitos de verdad, con espacios, +, paréntesis o guiones entre
+// ellos (T3.34; antes contaba caracteres). Escapado para la bandera `v` con la
+// que el navegador compila `pattern`.
+const phonePattern = String.raw`[ +\(\)\-]*(?:[0-9][ +\(\)\-]*){10,}`;
 const errorText = 'mt-2 text-label text-error-on-dark';
 ---
 
@@ -173,7 +177,7 @@ const errorText = 'mt-2 text-label text-error-on-dark';
                 inputmode="tel"
                 autocomplete="tel"
                 required
-                pattern="[0-9 +()-]{10,}"
+                pattern={phonePattern}
                 placeholder={form.phone.placeholder}
                 aria-describedby="f-phone-error"
                 class:list={[field, 'pr-11']}
