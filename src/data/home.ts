@@ -36,8 +36,8 @@ export const hero = {
   // Body Control, enero 2023 (1600 × 2416 px, sin EXIF).
   imageAlt:
     'César Augusto, sin camiseta, en parada de manos sobre una barra alta de parque, entre árboles y cielo despejado',
-  // El recorte 4:5 deja dentro los pies y la barra bajo las manos.
-  imagePosition: '50% 60%',
+  // El recorte 4:5 (centrado) deja dentro los pies y la barra bajo las manos.
+  imagePosition: 'center',
 } as const;
 
 // Una puerta por perfil (PRODUCT.md · Users), cada una con su mensaje de WhatsApp.

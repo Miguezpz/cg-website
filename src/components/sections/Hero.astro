@@ -20,7 +20,10 @@ interface Props {
   indicators: readonly { value: string; label: string }[];
   image: ImageMetadata;
   imageAlt: string;
-  /** Punto focal del recorte 4:5 (`object-position`). */
+  /**
+   * Punto focal del recorte 4:5, que se hace en el build (sharp): `center`,
+   * `top`, `bottom`, `left`, `right` o una combinación como `left top`.
+   */
   imagePosition?: string;
   imageDemo?: string;
 }
@@ -37,7 +40,7 @@ const {
   indicators,
   image,
   imageAlt,
-  imagePosition = '50% 50%',
+  imagePosition = 'center',
   imageDemo,
 } = Astro.props;
 
@@ -118,16 +121,23 @@ const titleParts =
       </div>
 
       <figure class="hero-unroll relative -mx-gutter self-start overflow-hidden border-steel-700 sm:mx-0 sm:border-x-2 sm:border-b-2 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        {/* LCP (T3.29): recortada a 4:5 en el build, sin anchos de más y con
+            AVIF ligero; el follaje del fondo no admite más calidad sin pasar
+            el presupuesto de LCP (< 2.5 s). */}
         <Picture
           src={image}
           alt={imageAlt}
           formats={['avif', 'webp']}
-          widths={[480, 768, 1024, 1600]}
+          widths={[480, 640, 828, 1080]}
+          width={1080}
+          height={1350}
+          fit="cover"
+          position={imagePosition}
+          quality={32}
           sizes="(min-width: 64rem) 26rem, 100vw"
           loading="eager"
           fetchpriority="high"
           class="hero-settle aspect-[4/5] w-full object-cover"
-          style={`object-position: ${imagePosition}`}
         />
         {/* Arriba, para no tapar las manos en la barra. */}
         {imageDemo && (
