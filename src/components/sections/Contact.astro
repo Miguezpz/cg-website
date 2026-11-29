@@ -32,10 +32,13 @@ interface Props {
   title: string;
   mark?: HeadingMark;
   text: string;
+  /** Texto cuando el formulario no se publica (sin clave de Web3Forms). */
+  textNoForm: string;
   whatsappCta: string;
   social: SocialLink[];
   form: FormCopy;
   formAction: string;
+  /** Vacía: el formulario no se publica y queda solo WhatsApp (T3.28). */
   accessKey: string;
   redirect: string;
   subject: string;
@@ -45,6 +48,7 @@ const {
   title,
   mark,
   text,
+  textNoForm,
   whatsappCta,
   social,
   form,
@@ -74,7 +78,7 @@ const errorText = 'mt-2 text-label text-error-on-dark';
         title={title}
         mark={mark}
       />
-      <p class="mt-5 max-w-[30ch] text-lede">{text}</p>
+      <p class="mt-5 max-w-[30ch] text-lede">{accessKey ? text : textNoForm}</p>
       <Button
         icon="whatsapp"
         class="mt-8 w-full sm:w-auto"
@@ -104,182 +108,193 @@ const errorText = 'mt-2 text-label text-error-on-dark';
       </ul>
     </div>
 
-    <form
-      method="POST"
-      action={formAction}
-      data-contact-form
-      class="rise border border-steel-700 bg-steel-900 p-6 sm:p-8"
-      aria-labelledby="form-title"
-    >
-      <h3 id="form-title" class="text-h3 font-bold">
-        {form.title}
-      </h3>
-      <input type="hidden" name="access_key" value={accessKey} />
-      <input type="hidden" name="subject" value={subject} />
-      <input type="hidden" name="from_name" value="Landing Control Gravedad" />
-      <input type="hidden" name="redirect" value={redirect} />
-      <input
-        type="checkbox"
-        name="botcheck"
-        class="hidden"
-        tabindex="-1"
-        autocomplete="off"
-        aria-hidden="true"
-      />
+    {accessKey && (
+      <form
+        method="POST"
+        action={formAction}
+        data-contact-form
+        class="rise border border-steel-700 bg-steel-900 p-6 sm:p-8"
+        aria-labelledby="form-title"
+      >
+        <h3 id="form-title" class="text-h3 font-bold">
+          {form.title}
+        </h3>
+        <input type="hidden" name="access_key" value={accessKey} />
+        <input type="hidden" name="subject" value={subject} />
+        <input
+          type="hidden"
+          name="from_name"
+          value="Landing Control Gravedad"
+        />
+        <input type="hidden" name="redirect" value={redirect} />
+        <input
+          type="checkbox"
+          name="botcheck"
+          class="hidden"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
 
-      <div class="mt-6 space-y-5">
-        <div>
-          <label for="f-name" class={label}>
-            {form.name.label} <span aria-hidden="true">*</span>
-          </label>
-          <div class="group/field relative" data-field>
-            <input
-              id="f-name"
-              name="name"
-              type="text"
-              autocomplete="name"
-              required
-              placeholder={form.name.placeholder}
-              aria-describedby="f-name-error"
-              class:list={[field, 'pr-11']}
-            />
-            <ChalkMark
-              variant="check"
-              class="chalk-on-show pointer-events-none absolute top-1/2 right-3 hidden size-6 -translate-y-1/2 text-chalk group-data-valid/field:block"
-            />
+        <div class="mt-6 space-y-5">
+          <div>
+            <label for="f-name" class={label}>
+              {form.name.label} <span aria-hidden="true">*</span>
+            </label>
+            <div class="group/field relative" data-field>
+              <input
+                id="f-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                placeholder={form.name.placeholder}
+                aria-describedby="f-name-error"
+                class:list={[field, 'pr-11']}
+              />
+              <ChalkMark
+                variant="check"
+                class="chalk-on-show pointer-events-none absolute top-1/2 right-3 hidden size-6 -translate-y-1/2 text-chalk group-data-valid/field:block"
+              />
+            </div>
+            <p id="f-name-error" class={errorText} data-error-for="name" hidden>
+              {form.errors.required}
+            </p>
           </div>
-          <p id="f-name-error" class={errorText} data-error-for="name" hidden>
-            {form.errors.required}
-          </p>
-        </div>
-        <div>
-          <label for="f-phone" class={label}>
-            {form.phone.label} <span aria-hidden="true">*</span>
-          </label>
-          <div class="group/field relative" data-field>
-            <input
-              id="f-phone"
-              name="phone"
-              type="tel"
-              inputmode="tel"
-              autocomplete="tel"
-              required
-              pattern="[0-9 +()-]{10,}"
-              placeholder={form.phone.placeholder}
-              aria-describedby="f-phone-error"
-              class:list={[field, 'pr-11']}
-            />
-            <ChalkMark
-              variant="check"
-              class="chalk-on-show pointer-events-none absolute top-1/2 right-3 hidden size-6 -translate-y-1/2 text-chalk group-data-valid/field:block"
-            />
+          <div>
+            <label for="f-phone" class={label}>
+              {form.phone.label} <span aria-hidden="true">*</span>
+            </label>
+            <div class="group/field relative" data-field>
+              <input
+                id="f-phone"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                required
+                pattern="[0-9 +()-]{10,}"
+                placeholder={form.phone.placeholder}
+                aria-describedby="f-phone-error"
+                class:list={[field, 'pr-11']}
+              />
+              <ChalkMark
+                variant="check"
+                class="chalk-on-show pointer-events-none absolute top-1/2 right-3 hidden size-6 -translate-y-1/2 text-chalk group-data-valid/field:block"
+              />
+            </div>
+            <p
+              id="f-phone-error"
+              class={errorText}
+              data-error-for="phone"
+              hidden
+            >
+              {form.errors.phone}
+            </p>
           </div>
-          <p id="f-phone-error" class={errorText} data-error-for="phone" hidden>
-            {form.errors.phone}
-          </p>
-        </div>
-        <div>
-          <label for="f-goal" class={label}>
-            {form.goal.label} <span aria-hidden="true">*</span>
-          </label>
-          <div class="group/field relative" data-field>
-            <select
-              id="f-goal"
-              name="goal"
-              required
-              aria-describedby="f-goal-error"
+          <div>
+            <label for="f-goal" class={label}>
+              {form.goal.label} <span aria-hidden="true">*</span>
+            </label>
+            <div class="group/field relative" data-field>
+              <select
+                id="f-goal"
+                name="goal"
+                required
+                aria-describedby="f-goal-error"
+                class={field}
+              >
+                <option value="" disabled selected>
+                  {form.goal.placeholder}
+                </option>
+                {form.goal.options.map((option) => (
+                  <option>{option}</option>
+                ))}
+              </select>
+              <ChalkMark
+                variant="check"
+                class="chalk-on-show pointer-events-none absolute top-1/2 right-10 hidden size-6 -translate-y-1/2 text-chalk group-data-valid/field:block"
+              />
+            </div>
+            <p id="f-goal-error" class={errorText} data-error-for="goal" hidden>
+              {form.errors.goal}
+            </p>
+          </div>
+          <div>
+            <label for="f-message" class={label}>
+              {form.message.label}
+            </label>
+            <textarea
+              id="f-message"
+              name="message"
+              rows="4"
+              autocomplete="off"
+              placeholder={form.message.placeholder}
               class={field}
-            >
-              <option value="" disabled selected>
-                {form.goal.placeholder}
-              </option>
-              {form.goal.options.map((option) => (
-                <option>{option}</option>
-              ))}
-            </select>
-            <ChalkMark
-              variant="check"
-              class="chalk-on-show pointer-events-none absolute top-1/2 right-10 hidden size-6 -translate-y-1/2 text-chalk group-data-valid/field:block"
-            />
+            ></textarea>
           </div>
-          <p id="f-goal-error" class={errorText} data-error-for="goal" hidden>
-            {form.errors.goal}
+          <label class="flex min-h-11 cursor-pointer items-start gap-3">
+            <input
+              type="checkbox"
+              name="privacy"
+              required
+              aria-describedby="f-privacy-error"
+              class="mt-0.5 size-5 shrink-0 accent-signal-glow"
+            />
+            <span class="text-concrete-400">
+              {form.privacy.before}
+              <a
+                href="/privacidad/"
+                class="text-chalk underline hover:text-signal-glow"
+              >
+                {form.privacy.link}
+              </a>
+              {form.privacy.after}
+            </span>
+          </label>
+          <p
+            id="f-privacy-error"
+            class:list={[errorText, '-mt-3']}
+            data-error-for="privacy"
+            hidden
+          >
+            {form.errors.privacy}
           </p>
         </div>
-        <div>
-          <label for="f-message" class={label}>
-            {form.message.label}
-          </label>
-          <textarea
-            id="f-message"
-            name="message"
-            rows="4"
-            autocomplete="off"
-            placeholder={form.message.placeholder}
-            class={field}
-          ></textarea>
-        </div>
-        <label class="flex min-h-11 cursor-pointer items-start gap-3">
-          <input
-            type="checkbox"
-            name="privacy"
-            required
-            aria-describedby="f-privacy-error"
-            class="mt-0.5 size-5 shrink-0 accent-signal-glow"
-          />
-          <span class="text-concrete-400">
-            {form.privacy.before}
-            <a
-              href="/privacidad/"
-              class="text-chalk underline hover:text-signal-glow"
-            >
-              {form.privacy.link}
-            </a>
-            {form.privacy.after}
-          </span>
-        </label>
-        <p
-          id="f-privacy-error"
-          class:list={[errorText, '-mt-3']}
-          data-error-for="privacy"
-          hidden
-        >
-          {form.errors.privacy}
-        </p>
-      </div>
 
-      <ChalkNote text={form.note} arrow="up" class="mt-3 ml-1" />
+        <ChalkNote text={form.note} arrow="up" class="mt-3 ml-1" />
 
-      <Button type="submit" class="mt-6 w-full" data-submit>
-        <span data-submit-label>{form.submit}</span>
-      </Button>
-      <div class="mt-4 min-h-6" aria-live="polite" role="status">
-        <div class="flex items-center gap-3">
-          <ChalkMark
-            variant="check"
+        <Button type="submit" class="mt-6 w-full" data-submit>
+          <span data-submit-label>{form.submit}</span>
+        </Button>
+        <div class="mt-4 min-h-6" aria-live="polite" role="status">
+          <div class="flex items-center gap-3">
+            <ChalkMark
+              variant="check"
+              hidden
+              data-success-check
+              class="chalk-on-show size-9 shrink-0 text-chalk"
+            />
+            <p data-form-message hidden></p>
+          </div>
+          <a
+            data-form-fallback
             hidden
-            data-success-check
-            class="chalk-on-show size-9 shrink-0 text-chalk"
-          />
-          <p data-form-message hidden></p>
+            {...waAttrs({ source: 'contact' })}
+            class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-chalk underline hover:text-signal-glow"
+          >
+            <Icon name="whatsapp" class="size-5" />
+            {form.errorCta}
+          </a>
         </div>
-        <a
-          data-form-fallback
-          hidden
-          {...waAttrs({ source: 'contact' })}
-          class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-chalk underline hover:text-signal-glow"
-        >
-          <Icon name="whatsapp" class="size-5" />
-          {form.errorCta}
-        </a>
-      </div>
-      <template data-copy>
-        <span data-key="submit">{form.submit}</span>
-        <span data-key="sending">{form.sending}</span>
-        <span data-key="success">{form.success}</span>
-        <span data-key="error">{form.error}</span>
-      </template>
-    </form>
+        <template data-copy>
+          <span data-key="submit">{form.submit}</span>
+          <span data-key="sending">{form.sending}</span>
+          <span data-key="success">{form.success}</span>
+          <span data-key="error">{form.error}</span>
+        </template>
+      </form>
+    )}
   </div>
 </section>
 

@@ -36,6 +36,15 @@ import {
   testimonialsSection,
 } from '../data/home';
 
+// Sin clave de Web3Forms el formulario no puede enviar: no se publica y queda
+// solo WhatsApp (T3.28).
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+if (!accessKey) {
+  console.warn(
+    '[contacto] Falta PUBLIC_WEB3FORMS_KEY: el formulario no se publica en este build.',
+  );
+}
+
 const coachImage = await getImage({
   src: coachPhoto,
   format: 'jpg',
@@ -67,7 +76,7 @@ const structuredData = buildStructuredData({
     {...contact}
     social={site.social}
     formAction="https://api.web3forms.com/submit"
-    accessKey={import.meta.env.PUBLIC_WEB3FORMS_KEY ?? ''}
+    accessKey={accessKey}
     redirect={new URL('/gracias/', Astro.site).href}
     subject={`Nuevo contacto desde la web · ${site.name}`}
   />

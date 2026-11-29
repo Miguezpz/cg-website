@@ -43,6 +43,8 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
     // Astro manda `astro preview` a segundo plano si detecta un agente de IA; aquí debe quedarse en primer plano.
-    env: { CLAUDECODE: '' },
+    // La clave de prueba hace que el formulario se publique; la API se simula
+    // en cada prueba (`page.route`), así que nunca se envía nada real.
+    env: { CLAUDECODE: '', PUBLIC_WEB3FORMS_KEY: 'test-key' },
   },
 });

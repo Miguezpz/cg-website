@@ -244,6 +244,8 @@ export const contact = {
   title: 'Empieza hoy',
   mark: { word: 'hoy', kind: 'circle', accent: true },
   text: 'Escríbeme por WhatsApp o déjame tus datos y te contacto.',
+  // Sin clave de Web3Forms el formulario no se publica (T3.28).
+  textNoForm: 'Escríbeme por WhatsApp con tu nivel y tu meta.',
   whatsappCta: 'Escríbeme por WhatsApp',
   floatingLabel: 'Escríbeme por WhatsApp',
   form: {
