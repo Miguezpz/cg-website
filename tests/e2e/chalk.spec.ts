@@ -52,9 +52,9 @@ test.describe('Gis vivo', () => {
 
   test('la pregunta abierta se subraya con gis', async ({ page }) => {
     await page.goto('/');
-    const item = page.locator('#faq details').first();
+    const item = page.locator('#faq details.faq-item').first();
     await expect(item.locator('summary svg')).toBeHidden();
-    await item.locator('summary').click();
+    await item.locator(':scope > summary').click();
     await expect(item.locator('summary svg')).toBeVisible();
   });
 

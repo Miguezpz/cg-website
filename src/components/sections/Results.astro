@@ -31,17 +31,19 @@ const { title, mark, intro, sliderLabel, before, after, results } = Astro.props;
       <ul class="mt-12 grid gap-12 md:grid-cols-2 md:gap-8">
         {results.map((result) => (
           <li class="rise">
+            {/* El logro va primero (T3.30): en móvil se lee antes de la foto. */}
+            <p class="text-h3 font-bold">{result.achievement}</p>
+            <p class="mt-1 mb-5 text-label text-concrete-400 uppercase">
+              {result.name}
+              {result.duration && ` · ${result.duration}`}
+              {` · ${before} / ${after}`}
+            </p>
             <BeforeAfterSlider
               result={result}
               label={sliderLabel}
               beforeLabel={before}
               afterLabel={after}
             />
-            <p class="mt-5 text-h3 font-bold">{result.achievement}</p>
-            <p class="mt-1 text-label text-concrete-400 uppercase">
-              {result.name}
-              {result.duration && ` · ${result.duration}`}
-            </p>
             {result.demo && <DemoNote text={result.demo} class="mt-4" />}
           </li>
         ))}

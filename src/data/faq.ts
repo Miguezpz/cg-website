@@ -28,12 +28,10 @@ export const faq: FaqItem[] = [
     a: 'Parada de manos, muscle-up, front lever, planche, back lever y pistol squat, siempre con progresiones según tu nivel.',
     link: { label: 'Ver cada skill en movimiento', href: '#skills' },
   },
-  {
-    q: '¿Necesito equipo?',
-    // [[PENDIENTE]] Qué necesita el alumno.
-    a: 'Ropa cómoda, agua y toalla.',
-    demo: 'Respuesta de ejemplo. Confirmar qué necesita el alumno.',
-  },
+  // «¿Necesito equipo?» se retiró (2026-11-28, T3.30): la respuesta («Ropa
+  // cómoda, agua y toalla») era de las clases presenciales. Vuelve cuando el
+  // coach confirme qué pide la rutina online.
+  // [[PENDIENTE]] Equipo que necesita la rutina online (¿barra?, ¿paralelas?, ¿ligas?).
   {
     q: '¿Hay edad mínima o requisitos de salud?',
     a: 'A partir de 15 años; los menores, con permiso de un adulto. Antes de empezar te envío un formulario para conocer tu estado de salud y si tienes alguna lesión.',

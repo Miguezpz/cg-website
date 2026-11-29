@@ -47,6 +47,43 @@ test.describe('Contenido demo', () => {
     );
   });
 
+  test('las notas demo van plegadas y se abren al tocarlas (T3.30)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const note = page.locator('#resultados .demo-note');
+    await expect(note).not.toHaveAttribute('open');
+    await expect(note.locator('p')).toBeHidden();
+    await note.locator('summary').click();
+    await expect(note.locator('p')).toBeVisible();
+    await expect(note.locator('p')).toContainText('Falta');
+  });
+
+  test('Resultados, reseñas y FAQ mejorados sin inventar datos (T3.30)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    // El logro se lee antes que el comparador.
+    const result = page.locator('#resultados li').first();
+    const order = await result.evaluate((li) => {
+      const achievement = li.querySelector('p.text-h3');
+      const slider = li.querySelector('[data-compare]');
+      return achievement && slider
+        ? achievement.compareDocumentPosition(slider) &
+            Node.DOCUMENT_POSITION_FOLLOWING
+        : 0;
+    });
+    expect(order).toBeTruthy();
+    // Cada reseña resalta una frase que está tal cual en la cita.
+    for (const quote of await page.locator('#testimonios blockquote').all()) {
+      const strong = quote.locator('strong');
+      await expect(strong).toHaveCount(1);
+      expect(await quote.textContent()).toContain(await strong.textContent());
+    }
+    // La respuesta de equipo era de las clases presenciales.
+    await expect(page.locator('#faq')).not.toContainText('¿Necesito equipo?');
+  });
+
   test('el aviso de privacidad marca que es un borrador', async ({ page }) => {
     await page.goto('/privacidad/');
     await expect(page.locator('.demo-note')).toContainText('responsable');

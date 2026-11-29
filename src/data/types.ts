@@ -35,6 +35,11 @@ export interface Result {
 export interface Testimonial {
   name: string;
   quote: string;
+  /**
+   * Frase clave de la cita, copiada tal cual (sin cambiar palabras), que se
+   * resalta para leerla de un vistazo. Si no está en `quote`, no se resalta.
+   */
+  highlight?: string;
   achievement?: string;
   /** De dónde sale la cita (ej. «Reseña en Google Maps»). */
   source?: string;

@@ -65,11 +65,11 @@ test.describe('Secciones de la landing', () => {
   test('FAQ con 6–8 preguntas nativas que se abren (RF-09)', async ({
     page,
   }) => {
-    const items = page.locator('#faq details');
+    const items = page.locator('#faq details.faq-item');
     const count = await items.count();
     expect(count).toBeGreaterThanOrEqual(6);
     expect(count).toBeLessThanOrEqual(8);
-    await items.first().locator('summary').click();
+    await items.first().locator(':scope > summary').click();
     await expect(items.first()).toHaveAttribute('open', '');
   });
 
@@ -106,8 +106,8 @@ test.describe('Sin JavaScript', () => {
 
   test('las FAQ se abren sin JavaScript', async ({ page }) => {
     await page.goto('/');
-    const first = page.locator('#faq details').first();
-    await first.locator('summary').click();
+    const first = page.locator('#faq details.faq-item').first();
+    await first.locator(':scope > summary').click();
     await expect(first).toHaveAttribute('open', '');
   });
 });

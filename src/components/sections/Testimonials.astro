@@ -21,6 +21,14 @@ interface Props {
 }
 
 const { title, mark, swipeHint, demo, testimonials, cta } = Astro.props;
+
+/** Parte la cita en [antes, frase clave, después] para resaltarla (T3.30). */
+const splitQuote = ({ quote, highlight }: Testimonial) => {
+  const at = highlight ? quote.indexOf(highlight) : -1;
+  return at < 0
+    ? undefined
+    : [quote.slice(0, at), highlight!, quote.slice(at + highlight!.length)];
+};
 ---
 
 {testimonials.length > 0 && (
@@ -58,43 +66,54 @@ const { title, mark, swipeHint, demo, testimonials, cta } = Astro.props;
       tabindex="0"
       aria-label={title}
     >
-      {testimonials.map((item) => (
-        <li class="w-[85%] shrink-0 snap-start md:w-auto">
-          <figure class="relative flex h-full flex-col border-t-[6px] border-transparent bg-steel-900 p-6">
-            <SteelBar />
-            <blockquote class="text-lede">
-              <p>“{item.quote}”</p>
-            </blockquote>
-            <figcaption class="mt-auto flex items-center gap-3 pt-6">
-              {item.photo && (
-                <Image
-                  src={item.photo}
-                  alt=""
-                  width={48}
-                  height={48}
-                  class="size-12 rounded-full object-cover"
-                />
-              )}
-              <span>
-                <span class="block font-bold">{item.name}</span>
-                {item.achievement && (
-                  <span class="block text-label text-concrete-400 uppercase">
-                    {item.achievement}
-                  </span>
+      {testimonials.map((item) => {
+        const parts = splitQuote(item);
+        return (
+          <li class="w-[85%] shrink-0 snap-start md:w-auto">
+            <figure class="relative flex h-full flex-col border-t-[6px] border-transparent bg-steel-900 p-6">
+              <SteelBar />
+              <blockquote class="text-lede">
+                {parts ? (
+                  <p class="text-concrete-400">
+                    “{parts[0]}
+                    <strong class="font-semibold text-chalk">{parts[1]}</strong>
+                    {parts[2]}”
+                  </p>
+                ) : (
+                  <p>“{item.quote}”</p>
                 )}
-                {item.source && (
-                  <span class="mt-1 flex items-center gap-2 text-label text-concrete-400">
-                    {item.platform === 'google' && (
-                      <GoogleLogo class="size-6" />
-                    )}
-                    {item.source}
-                  </span>
+              </blockquote>
+              <figcaption class="mt-auto flex items-center gap-3 pt-6">
+                {item.photo && (
+                  <Image
+                    src={item.photo}
+                    alt=""
+                    width={48}
+                    height={48}
+                    class="size-12 rounded-full object-cover"
+                  />
                 )}
-              </span>
-            </figcaption>
-          </figure>
-        </li>
-      ))}
+                <span>
+                  <span class="block font-bold">{item.name}</span>
+                  {item.achievement && (
+                    <span class="block text-label text-concrete-400 uppercase">
+                      {item.achievement}
+                    </span>
+                  )}
+                  {item.source && (
+                    <span class="mt-1 flex items-center gap-2 text-label text-concrete-400">
+                      {item.platform === 'google' && (
+                        <GoogleLogo class="size-6" />
+                      )}
+                      {item.source}
+                    </span>
+                  )}
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        );
+      })}
     </ul>
     <div class="mx-auto mt-8 flex w-full max-w-content flex-col items-start gap-4 px-gutter sm:flex-row sm:items-center sm:gap-6">
       <p class="text-h3 font-bold">{cta.lead}</p>

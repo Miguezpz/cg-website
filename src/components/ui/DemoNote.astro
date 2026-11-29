@@ -1,7 +1,8 @@
 ---
-// Aviso visible de contenido demo: qué falta reunir o desarrollar para que sea
-// real. Se ve como nota de trabajo, no como parte del diseño. Desaparece al
-// quitar el campo `demo` del dato correspondiente en src/data/.
+// Aviso de contenido demo: qué falta reunir o desarrollar para que sea real.
+// Es una nota de trabajo plegada (T3.30): se ve una línea discreta y el detalle
+// se abre al tocarla, para no competir con el contenido. Desaparece al quitar
+// el campo `demo` del dato correspondiente en src/data/.
 interface Props {
   text: string;
   tone?: 'dark' | 'light';
@@ -11,15 +12,38 @@ interface Props {
 const { text, tone = 'dark', class: className } = Astro.props;
 ---
 
-<p
+<details
   class:list={[
-    'demo-note flex items-start gap-2 border border-dashed px-3 py-2 text-label leading-snug',
-    tone === 'dark'
-      ? 'border-concrete-400 bg-steel-950 text-concrete-400'
-      : 'border-concrete-600 bg-concrete-100 text-concrete-600',
+    'demo-note group/demo text-label leading-snug',
+    // Sin fondo propio, para no tapar el grano; sobre una foto lo pone quien
+    // la usa (ej. el Hero).
+    tone === 'dark' ? 'text-concrete-400' : 'text-concrete-600',
     className,
   ]}
 >
-  <span class="shrink-0 font-bold tracking-[0.08em] uppercase">Demo</span>
-  <span>{text}</span>
-</p>
+  <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+    <span
+      class:list={[
+        'border border-dashed px-1.5 py-0.5 font-bold tracking-[0.08em] uppercase',
+        tone === 'dark' ? 'border-concrete-400' : 'border-concrete-600',
+      ]}
+    >
+      Demo
+    </span>
+    <span class="underline decoration-dashed underline-offset-[0.2em]">
+      Nota de trabajo
+    </span>
+    <span
+      class="relative size-3 shrink-0 before:absolute before:top-1/2 before:left-0 before:h-px before:w-full before:-translate-y-1/2 before:bg-current after:absolute after:top-0 after:left-1/2 after:h-full after:w-px after:-translate-x-1/2 after:bg-current group-open/demo:after:hidden"
+      aria-hidden="true"
+    ></span>
+  </summary>
+  <p
+    class:list={[
+      'mt-1 border-l border-dashed pl-3',
+      tone === 'dark' ? 'border-concrete-400' : 'border-concrete-600',
+    ]}
+  >
+    {text}
+  </p>
+</details>

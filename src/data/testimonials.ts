@@ -12,6 +12,7 @@ export const testimonials: Testimonial[] = [
     name: 'Roberto G.',
     quote:
       'César es un excelente coach, que te brinda todas las herramientas para superar tus propios límites, te impulsa constantemente además de acompañarte siempre…',
+    highlight: 'superar tus propios límites',
     source: googleMaps,
     platform: 'google',
   },
@@ -19,12 +20,14 @@ export const testimonials: Testimonial[] = [
     name: 'Sofía H.',
     quote:
       '…gracias a los coaches con su entrenamiento tan personalizado he logrado progresar atléticamente como nunca lo había hecho. Recomendadísimo.',
+    highlight: 'he logrado progresar atléticamente como nunca lo había hecho',
     source: googleMaps,
     platform: 'google',
   },
   {
     name: 'Asdrubal R.',
     quote: 'Excelente comunidad para aprender calistenia.',
+    highlight: 'Excelente comunidad',
     source: googleMaps,
     platform: 'google',
   },
