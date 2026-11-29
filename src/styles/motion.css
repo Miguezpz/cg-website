@@ -103,7 +103,9 @@
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: view();
-      animation-range: entry 0% cover 40%;
+      /* Termina antes de que la foto acabe de entrar: el hueco de concreto
+         vacío dura poco (T3.36; antes llegaba hasta cover 40%). */
+      animation-range: entry 0% entry 60%;
     }
 
     /* Imagen que se mueve un poco más lento que la página. */

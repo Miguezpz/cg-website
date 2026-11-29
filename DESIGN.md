@@ -100,7 +100,7 @@ Las cifras de precios usan `tabular-nums`.
 - `.ledge`: los títulos suben desde una cornisa invisible en su borde inferior (`translate` + `clip-path`).
 - `.rise`: listas, tarjetas, FAQ y formulario suben 1.5 rem mientras entran.
 - `.steel-bar` (componente `SteelBar`): las barras de 6 px de cada bloque se trazan al cruzar la parte baja de la pantalla.
-- `.reveal-photo` + `.parallax`: la foto del coach se descubre hacia arriba desde su barra y se mueve más lento que la página.
+- `.reveal-photo` + `.parallax`: la foto del coach se descubre hacia arriba desde su barra (termina en `entry 60%`, para no dejar un hueco de concreto vacío; T3.36) y se mueve más lento que la página.
 - `.hero-lift`: al salir de pantalla, el título del Hero se eleva.
 - `.scroll-progress`: una barra vino claro (`signal-glow`) de 2 px bajo el header indica cuánto llevas de página.
 
