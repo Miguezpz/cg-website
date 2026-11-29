@@ -147,6 +147,36 @@ test('los skills de repeticiones hacen 3 y se quedan en su pose fija (T3.38)', a
     .not.toBe(still);
 });
 
+test('la animación se puede pausar y repetir (T3.39, WCAG 2.2.2)', async ({
+  page,
+  browser,
+}) => {
+  const still = await stillPose(browser, 'muscleup');
+  await page.goto('/');
+  await page.locator('#skills .skill-tab', { hasText: 'Muscle-up' }).click();
+  const figure = page.locator(`${panel('muscleup')} .skill-figure`);
+  await figure.scrollIntoViewIfNeeded();
+  const toggle = page.locator(`${panel('muscleup')} [data-skill-toggle]`);
+  await expect(toggle).toBeVisible();
+  await expect(toggle).toHaveText('Pausar');
+  await expect.poll(() => pose(page, 'muscleup')).not.toBe(still);
+  // Pausar: queda en su pose fija y ya no se mueve.
+  await toggle.click();
+  await expect(toggle).toHaveText('Repetir');
+  expect(await pose(page, 'muscleup')).toBe(still);
+  await page.waitForTimeout(800);
+  expect(await pose(page, 'muscleup')).toBe(still);
+  // Repetir: se mueve otra vez.
+  await toggle.click();
+  await expect(toggle).toHaveText('Pausar');
+  await expect
+    .poll(() => pose(page, 'muscleup'), { timeout: 8000 })
+    .not.toBe(still);
+  // El control es un botón de tamaño táctil.
+  const box = (await toggle.boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(44);
+});
+
 test('todas las figuras van a la misma escala', async ({ page }) => {
   await page.goto('/');
   const scales = await page
@@ -196,6 +226,10 @@ test.describe('con movimiento reducido', () => {
     const still = await pose(page, 'handstand');
     await page.waitForTimeout(1500);
     expect(await pose(page, 'handstand')).toBe(still);
+    // Nada se mueve, así que no hay control de pausa (T3.39).
+    await expect(
+      page.locator(`${panel('handstand')} [data-skill-toggle]`),
+    ).toBeHidden();
   });
 });
 

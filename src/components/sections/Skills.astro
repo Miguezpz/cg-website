@@ -20,10 +20,13 @@ interface Props {
   mark?: HeadingMark;
   intro: string;
   legend: string;
+  /** Textos del control de la animación (T3.39). */
+  pause: string;
+  replay: string;
   skills: Skill[];
 }
 
-const { title, mark, intro, legend, skills } = Astro.props;
+const { title, mark, intro, legend, pause, replay, skills } = Astro.props;
 ---
 
 <section
@@ -62,7 +65,20 @@ const { title, mark, intro, legend, skills } = Astro.props;
         <div class="skill-panel mt-6 lg:mt-8" data-skill={skill.id}>
           <h3 class="sr-only">{skill.name}</h3>
           <!-- En el piso, la figura se apoya en un escalón de acero. -->
-          <div class="max-w-xl">
+          <div class="relative max-w-xl">
+            {/* Pausar / Repetir (T3.39, WCAG 2.2.2). Arriba a la derecha de
+                la figura, para no sumar altura a la sección. Solo con JS y
+                sin movimiento reducido (el script lo muestra). */}
+            <button
+              type="button"
+              data-skill-toggle
+              data-pause={pause}
+              data-replay={replay}
+              hidden
+              class="absolute top-0 right-0 z-10 inline-flex min-h-11 items-center px-1 text-label font-semibold text-concrete-400 uppercase underline underline-offset-[0.2em] transition-colors duration-fast hover:text-chalk"
+            >
+              {pause}
+            </button>
             <svg
               viewBox={motion.viewBox}
               preserveAspectRatio="xMidYMax meet"
@@ -199,6 +215,16 @@ const { title, mark, intro, legend, skills } = Astro.props;
   const HOLD_MS = 6000;
   const finished = new Set<HTMLElement>();
 
+  /** «Pausar» mientras se mueve; «Repetir» cuando ya está quieta (T3.39). */
+  const toggleOf = (panel: HTMLElement) =>
+    panel.querySelector<HTMLButtonElement>('[data-skill-toggle]');
+  function label(panel: HTMLElement, moving: boolean): void {
+    const toggle = toggleOf(panel);
+    if (!toggle) return;
+    toggle.textContent =
+      (moving ? toggle.dataset.pause : toggle.dataset.replay) ?? '';
+  }
+
   const panels = [
     ...(section?.querySelectorAll<HTMLElement>('[data-skill]') ?? []),
   ];
@@ -237,9 +263,11 @@ const { title, mark, intro, legend, skills } = Astro.props;
 
   /** Deja la figura en su pose fija y libera el cuadro de animación. */
   function finish(panel: HTMLElement, motion: SkillMotion): void {
+    if (playing === panel) cancelAnimationFrame(frame);
     update(partsOf(panel), motion.pose(1));
     finished.add(panel);
     if (playing === panel) playing = undefined;
+    label(panel, false);
   }
 
   /**
@@ -253,6 +281,7 @@ const { title, mark, intro, legend, skills } = Astro.props;
     if (playing === panel || finished.has(panel) || !motion || !parts) return;
     stop();
     playing = panel;
+    label(panel, true);
     let start = 0;
     const tick = (now: number) => {
       start ||= now;
@@ -300,6 +329,21 @@ const { title, mark, intro, legend, skills } = Astro.props;
     panels.forEach((panel) => {
       const figure = panel.querySelector('.skill-figure');
       if (figure) observer.observe(figure);
+      const toggle = toggleOf(panel);
+      if (!toggle) return;
+      toggle.hidden = false;
+      // Pausar deja la figura en su pose fija; Repetir la ejecuta otra vez.
+      toggle.addEventListener('click', () => {
+        const motion = motionOf(panel);
+        if (!motion) return;
+        if (playing === panel) return finish(panel, motion);
+        finished.delete(panel);
+        if (motion.play === 'hold') {
+          done.delete(panel);
+          update(partsOf(panel), motion.pose(0));
+        }
+        play(panel);
+      });
     });
   }
 

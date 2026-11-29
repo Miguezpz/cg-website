@@ -167,6 +167,9 @@ export const skillsSection = {
   intro:
     'Ningún skill sale de golpe: se construye con progresiones. Empiezas donde estás y la rutina te lleva hasta él.',
   legend: 'Elige un skill',
+  // Control de la animación (T3.39, WCAG 2.2.2: se mueve sola más de 5 s).
+  pause: 'Pausar',
+  replay: 'Repetir',
 } as const;
 
 export const howItWorks = {
