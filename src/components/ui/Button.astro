@@ -36,7 +36,9 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  md: 'min-h-[52px] px-6',
+  // Bajo 640 px, menos relleno: «Escríbeme por WhatsApp» cabe en una línea
+  // desde 320 px (T3.37).
+  md: 'min-h-[52px] px-4 sm:px-6',
   sm: 'min-h-11 px-4',
 };
 

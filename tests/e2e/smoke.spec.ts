@@ -43,3 +43,14 @@ for (const path of pages) {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 }
+
+test('a 320 px no hay scroll horizontal y el CTA del Hero va en una línea (T3.37)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/');
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(320);
+  const cta = (await page.locator('a[data-source="hero"]').boundingBox())!;
+  expect(cta.height).toBeLessThanOrEqual(53);
+});
