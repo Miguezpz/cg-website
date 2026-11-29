@@ -1,7 +1,9 @@
 ---
 // Ruta de skills (DESIGN.md · Ruta de skills): cada skill lo hace una figura
-// de gis, todas a la misma escala. Los de posición llegan a ella y se quedan;
-// los de repeticiones van en bucle. Las pestañas son radios nativos + :has(),
+// de gis, todas a la misma escala. Los de posición llegan a ella y la
+// sostienen unos segundos; los de repeticiones hacen 3 (T3.38). Después, quedan
+// en su pose fija hasta que se vuelve a elegir su pestaña. Las pestañas son
+// radios nativos + :has(),
 // así que funciona sin JS (sin :has() se ven todos los skills). Sin JS o con
 // movimiento reducido, la figura se queda en su pose fija.
 import type { Skill } from '../../data/types';
@@ -187,6 +189,15 @@ const { title, mark, intro, legend, skills } = Astro.props;
   let playing: HTMLElement | undefined;
   /** Skills de posición que ya llegaron a ella: ahora la sostienen. */
   const done = new Set<HTMLElement>();
+  /**
+   * Ni las repeticiones ni el sostén van en bucle infinito (T3.38): el filtro
+   * de gis se vuelve a pintar en cada cuadro y en un teléfono de gama media
+   * cuesta. Tras `REPS` repeticiones o `HOLD_MS` de micro-ajustes, la figura
+   * queda en su pose fija hasta que se vuelva a elegir su pestaña.
+   */
+  const REPS = 3;
+  const HOLD_MS = 6000;
+  const finished = new Set<HTMLElement>();
 
   const panels = [
     ...(section?.querySelectorAll<HTMLElement>('[data-skill]') ?? []),
@@ -224,24 +235,35 @@ const { title, mark, intro, legend, skills } = Astro.props;
     playing = undefined;
   }
 
+  /** Deja la figura en su pose fija y libera el cuadro de animación. */
+  function finish(panel: HTMLElement, motion: SkillMotion): void {
+    update(partsOf(panel), motion.pose(1));
+    finished.add(panel);
+    if (playing === panel) playing = undefined;
+  }
+
   /**
    * Un skill de posición va del inicio a la posición y la sostiene con
-   * micro-ajustes; si ya llegó, solo la sostiene. Uno de repeticiones se
-   * repite mientras se ve.
+   * micro-ajustes unos segundos; si ya llegó, solo la sostiene. Uno de
+   * repeticiones hace `REPS` y se queda en su pose fija.
    */
   function play(panel: HTMLElement): void {
     const motion = motionOf(panel);
     const parts = partsOf(panel);
-    if (playing === panel || !motion || !parts) return;
+    if (playing === panel || finished.has(panel) || !motion || !parts) return;
     stop();
     playing = panel;
     let start = 0;
     const tick = (now: number) => {
       start ||= now;
       const t = now - start;
-      if (motion.play === 'reps') update(parts, rep(motion, t));
-      else if (done.has(panel)) {
-        if (!motion.settle) return;
+      if (motion.play === 'reps') {
+        const { duration: go, tempo } = motion;
+        const cycle = tempo.back + tempo.start + go + tempo.end;
+        if (t >= REPS * cycle) return finish(panel, motion);
+        update(parts, rep(motion, t));
+      } else if (done.has(panel)) {
+        if (!motion.settle || t >= HOLD_MS) return finish(panel, motion);
         update(parts, motion.settle(t));
       } else {
         const p = Math.min(1, t / motion.duration);
@@ -285,9 +307,10 @@ const { title, mark, intro, legend, skills } = Astro.props;
     const input = event.target as HTMLInputElement;
     if (input.name !== 'skill') return;
     track('skill_view', { skill: input.value });
-    // Al volver a elegirlo, el skill de posición se ejecuta otra vez.
+    // Al volver a elegirlo, el skill se ejecuta otra vez.
     const panel = panels.find((p) => p.dataset.skill === input.value);
     const motion = panel && motionOf(panel);
+    if (panel) finished.delete(panel);
     if (!animate || !panel || motion?.play !== 'hold') return;
     done.delete(panel);
     update(partsOf(panel), motion.pose(0));

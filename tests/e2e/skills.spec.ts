@@ -76,10 +76,11 @@ async function stillPose(browser: Browser, id: string) {
   return still;
 }
 
-test('los skills de posición llegan a ella y la sostienen con micro-ajustes', async ({
+test('los skills de posición llegan a ella, la sostienen con micro-ajustes y se quedan quietos (T3.38)', async ({
   page,
   browser,
 }) => {
+  test.setTimeout(60_000);
   const still = await stillPose(browser, 'frontlever');
   await page.goto('/');
   await page.locator('#skills .skill-tab', { hasText: 'Front lever' }).click();
@@ -104,20 +105,43 @@ test('los skills de posición llegan a ella y la sostienen con micro-ajustes', a
     await page.waitForTimeout(200);
   }
   expect(seen.size).toBeGreaterThan(1);
+  // El sostén no es infinito: a los 6 s queda exactamente en su pose fija.
+  await expect
+    .poll(() => pose(page, 'frontlever'), { timeout: 10_000 })
+    .toBe(still);
+  await page.waitForTimeout(600);
+  expect(await pose(page, 'frontlever')).toBe(still);
 });
 
-test('los skills de repeticiones van en bucle', async ({ page, browser }) => {
+test('los skills de repeticiones hacen 3 y se quedan en su pose fija (T3.38)', async ({
+  page,
+  browser,
+}) => {
+  test.setTimeout(90_000);
   const still = await stillPose(browser, 'muscleup');
   await page.goto('/');
   await page.locator('#skills .skill-tab', { hasText: 'Muscle-up' }).click();
   await page
     .locator(`${panel('muscleup')} .skill-figure`)
     .scrollIntoViewIfNeeded();
-  // Sale de la pose fija, vuelve a ella y vuelve a salir: no se detiene.
+  // Sale de la pose fija, vuelve a ella y vuelve a salir: repite.
   await expect.poll(() => pose(page, 'muscleup')).not.toBe(still);
   await expect
     .poll(() => pose(page, 'muscleup'), { timeout: 8000 })
     .toBe(still);
+  await expect
+    .poll(() => pose(page, 'muscleup'), { timeout: 8000 })
+    .not.toBe(still);
+  // Tras la tercera, se queda quieto en su pose fija.
+  const quiet = async () => {
+    const a = await pose(page, 'muscleup');
+    await page.waitForTimeout(1500);
+    return a === still && (await pose(page, 'muscleup')) === still;
+  };
+  await expect.poll(quiet, { timeout: 40_000 }).toBe(true);
+  // Al volver a elegir su pestaña, repite otra vez.
+  await page.locator('#skills .skill-tab', { hasText: 'Front lever' }).click();
+  await page.locator('#skills .skill-tab', { hasText: 'Muscle-up' }).click();
   await expect
     .poll(() => pose(page, 'muscleup'), { timeout: 8000 })
     .not.toBe(still);
