@@ -21,7 +21,12 @@ const { text, tone = 'dark', class: className } = Astro.props;
     className,
   ]}
 >
-  <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+  <summary
+    class:list={[
+      'inline-flex min-h-11 cursor-pointer list-none items-center gap-2 transition-colors duration-fast [&::-webkit-details-marker]:hidden',
+      tone === 'dark' ? 'hover:text-chalk' : 'hover:text-steel-950',
+    ]}
+  >
     <span
       class:list={[
         'border border-dashed px-1.5 py-0.5 font-bold tracking-[0.08em] uppercase',
