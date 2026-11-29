@@ -88,4 +88,22 @@ test.describe('Historia, credenciales y fotos del coach (T3.25)', () => {
     const logo = page.locator('header svg').first();
     await expect(logo).toHaveAttribute('viewBox', '0 0 702.2 581.3');
   });
+
+  test('en móvil, la foto va junto al nombre y las fotos de clase se deslizan (T3.35)', async ({
+    page,
+  }) => {
+    test.skip(page.viewportSize()!.width >= 768, 'solo móvil');
+    const about = page.locator('#sobre-mi');
+    const photo = (await about.locator('figure.reveal-photo').boundingBox())!;
+    const title = (await page.locator('#sobre-mi-title').boundingBox())!;
+    expect(photo.x + photo.width).toBeLessThanOrEqual(title.x);
+    expect(title.y).toBeLessThan(photo.y + photo.height);
+    const strip = about.locator('ul[aria-label]');
+    await expect(strip).toHaveAttribute('tabindex', '0');
+    const { scroll, client } = await strip.evaluate((el) => ({
+      scroll: el.scrollWidth,
+      client: el.clientWidth,
+    }));
+    expect(scroll).toBeGreaterThan(client);
+  });
 });

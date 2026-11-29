@@ -73,6 +73,7 @@ Las cifras de precios usan `tabular-nums`.
 - **Cierre de sección:** una pregunta corta en `text-h3` (en móvil, arriba; desde `sm`, en la misma línea) y el botón primario «Escríbeme por WhatsApp». Solo en Sobre mí y Testimonios; no se repite en secciones contiguas.
 - **Perfil (¿Para quién es?):** tres columnas sobre una raya `steel-700`, como los pasos de «Cómo funciona», no tarjetas: la frase del visitante entre comillas latinas («…») en `text-h3`, 1–2 líneas en `concrete-400` y un botón secundario pequeño con WhatsApp alineado abajo.
 - **Enlace:** subrayado de 1 px separado 0.2em; hover en `chalk` (en el formulario, `signal-glow`).
+- **Sobre mí en móvil:** la foto del coach va junto al nombre y el cargo, como una ficha (8.5 rem de ancho; 6.5 rem bajo 360 px), y la historia y las credenciales debajo a todo el ancho. Las fotos de clase van en una franja que se desliza (`scroll-snap`) a 14 rem de alto; desde 768 px, en una fila de tres (2026-11-29, spec T3.35).
 - **Servicio:** bloque sobre la barra, **no** tarjetas iguales: a la izquierda nombre, para quién es y qué incluye; a la derecha el CTA, una anotación de gis y el recuadro «¿Necesitas algo más personalizado?» (`steel-900` con canto `steel-700`). Sin precios publicados (spec §17.1.2).
 
 ## Espacio y retícula
