@@ -51,6 +51,24 @@ test.describe('Contacto y botón flotante (RF-10, RF-12)', () => {
     } else {
       expect(box.width).toBe(56);
     }
+    // Sin sombra suelta: lo separa un canto de 2 px (T3.33).
+    expect(
+      await floating.evaluate((el) => getComputedStyle(el).boxShadow),
+    ).toBe('none');
+  });
+});
+
+test.describe('Botón flotante sin JavaScript (T3.33)', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('se queda visible y se puede tocar', async ({ page }) => {
+    await page.goto('/');
+    const floating = page.locator('[data-floating-wa]');
+    await expect(floating).toBeVisible();
+    await expect(floating).toBeInViewport();
+    expect(
+      await floating.evaluate((el) => getComputedStyle(el).pointerEvents),
+    ).toBe('auto');
   });
 });
 
