@@ -16,6 +16,9 @@ export type WaSource =
   | 'services'
   | 'skills'
   | 'contact'
+  // Respaldo cuando el formulario falla y botón de /gracias (T3.32).
+  | 'form-fallback'
+  | 'thanks'
   | 'floating';
 
 const DEFAULT_INTEREST = 'entrenar contigo';

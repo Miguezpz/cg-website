@@ -13,7 +13,7 @@ import { waAttrs } from '../lib/whatsapp';
       <h1 class="text-display font-bold uppercase">{thanks.title}</h1>
       <p class="mt-5 max-w-prose text-lede">{thanks.text}</p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <Button icon="whatsapp" {...waAttrs({ source: 'contact' })}>
+        <Button icon="whatsapp" {...waAttrs({ source: 'thanks' })}>
           {contact.whatsappCta}
         </Button>
         <Button variant="secondary" href="/">

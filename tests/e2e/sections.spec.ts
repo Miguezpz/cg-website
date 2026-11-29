@@ -127,6 +127,10 @@ test.describe('Páginas secundarias (RF-13)', () => {
       'noindex',
     );
     await expect(page.locator('main a[data-track="whatsapp"]')).toHaveCount(1);
+    await expect(page.locator('main a[data-track="whatsapp"]')).toHaveAttribute(
+      'data-source',
+      'thanks',
+    );
   });
 
   test('una ruta inexistente muestra el 404 con regreso al inicio', async ({

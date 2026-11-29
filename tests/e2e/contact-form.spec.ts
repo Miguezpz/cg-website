@@ -78,6 +78,7 @@ test.describe('Formulario de contacto con JS (RF-10)', () => {
       'href',
       /^https:\/\/wa\.me\/524433019533/,
     );
+    await expect(fallback).toHaveAttribute('data-source', 'form-fallback');
   });
 
   test('el teléfono pide 10 dígitos reales, no 10 caracteres (T3.34)', async ({
